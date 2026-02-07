@@ -13,6 +13,7 @@ if (!isset($_SESSION['user_id'])) {
 
 include '../includes/db.php';
  include '../includes/header.php'; 
+ include '../includes/email.php'; 
 
 
 
@@ -81,12 +82,26 @@ if (isset($_POST['book_now'])) {
     $insert = "INSERT INTO bookings (room_id, fullname, email, phone, check_in, check_out, total_price)
                VALUES ('$room_id', '$name', '$email', '$phone', '$checkin', '$checkout', '$total')";
     if (mysqli_query($conn, $insert)) {
-      header("Location: ../main/success.php?name=$name&total=$total");
+      $bookingId = mysqli_insert_id($conn);
+      $confirmNumber = 'CONF-' . date('Ymd') . '-' . $bookingId;
+      $send = send_booking_confirmation($conn, [
+        'booking_id' => $bookingId,
+        'name' => $name,
+        'email' => $email,
+        'room_type' => $room['type'],
+        'room_number' => $room_id,
+        'check_in' => $checkin,
+        'check_out' => $checkout,
+        'total' => $total,
+        'confirmation_number' => $confirmNumber,
+      ]);
+      $_SESSION['email_status'] = $send['success'] ? 'sent' : 'failed';
+      header("Location: ../main/success.php?name=$name&total=$total&cn=$confirmNumber");
       exit;
     } else {
       echo "Error: " . mysqli_error($conn);
     }
-  }
+}
 }
 ?>
 

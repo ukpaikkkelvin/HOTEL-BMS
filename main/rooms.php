@@ -14,11 +14,12 @@ $result = mysqli_query($conn, "SELECT * FROM rooms");
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Our Rooms - BlueSky Hotel</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
   <style>
     body {
-      font-family: 'Poppins', sans-serif;
+      /* font-family: 'Poppins', sans-serif; */
       background-color: #f5f9ff;
-      color: #333;
+      /* color: #333; */
       margin: 0;
       padding: 0;
     }
@@ -27,11 +28,11 @@ $result = mysqli_query($conn, "SELECT * FROM rooms");
 
     .container {
       max-width: 1100px;
-      height:80vh;
+      min-height:80vh; /* Changed from height to min-height */
       margin: 40px auto;
       padding: 0 20px;
       display: grid;
-      place-content:center;
+      /* place-content:center; Removed to allow natural flow */
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 30px;
     }
@@ -70,21 +71,8 @@ $result = mysqli_query($conn, "SELECT * FROM rooms");
       font-size: 14px;
       color: #555;
     }
-
-    .btn {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 10px 20px;
-      background: #0056b3;
-      color: white;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: background 0.3s ease;
-    }
-
-    .btn:hover {
-      background: #003f80;
-    }
+    
+    /* Removed inline .btn styles to use main.css */
   </style>
 </head>
 <body>
